@@ -1,26 +1,284 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ──────────────────────────────────────────────
+   Theme Tokens (Tailwind v4 @theme inline)
+   Only tokens used by this marketing site.
+   ────────────────────────────────────────────── */
 
 @theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ──────────────────────────────────────────────
+   CSS Custom Properties (light mode only)
+   ────────────────────────────────────────────── */
+
+:root {
+  --radius: 0.75rem;
+  --primary: #0052CC;
+  --primary-foreground: #FFFFFF;
+  --background: #FFFFFF;
+  --foreground: #1A1A1A;
+  --card: #FAFAF5;
+  --card-foreground: #1A1A1A;
+  --secondary: #F5F5F5;
+  --secondary-foreground: #1A1A1A;
+  --muted: #F5F5F0;
+  --muted-foreground: #737373;
+  --border: #E5E5E5;
+  --input: #E5E5E5;
+  --ring: #0052CC;
+}
+
+/* ──────────────────────────────────────────────
+   Base Styles
+   ────────────────────────────────────────────── */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Headings — Poppins 600/700, tight tracking */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+  }
+
+  h1 {
+    @apply text-5xl md:text-6xl lg:text-7xl font-bold;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+  }
+
+  h2 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold;
+    line-height: 1.15;
+    letter-spacing: -1px;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl font-semibold;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+  }
+
+  /* Body text */
+  p {
+    @apply text-base md:text-lg leading-relaxed;
+    color: rgba(26, 26, 26, 0.85);
+  }
+
+  .text-muted {
+    @apply text-sm md:text-base;
+    color: rgba(26, 26, 26, 0.6);
+  }
+
+  /* Interactive elements — pointer cursor */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
+  /* Accessibility — focus-visible ring for interactive elements */
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ──────────────────────────────────────────────
+   Component Utilities
+   ────────────────────────────────────────────── */
+
+@layer components {
+  /* Responsive container — centers content with responsive padding */
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  /* Smooth transitions for interactive elements */
+  button, a, [role="button"] {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  /* Primary CTA button */
+  .btn-primary {
+    @apply bg-primary text-white px-8 py-4 rounded-full font-semibold text-base;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    @apply bg-primary/90;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(0, 82, 204, 0.2);
+  }
+
+  /* Outline CTA button */
+  .btn-outline {
+    @apply border-2 border-primary text-primary px-8 py-4 rounded-full font-semibold text-base bg-white;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline:hover {
+    @apply bg-primary text-white;
+    transform: translateY(-1px);
+  }
+
+  /* Product card — subtle hover lift */
+  .product-card {
+    @apply transition-all duration-300;
+  }
+
+  .product-card:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Image with rounded corners */
+  .rounded-image {
+    @apply rounded-3xl overflow-hidden shadow-sm;
+  }
+
+  .rounded-image img {
+    @apply w-full h-full object-cover;
+  }
+
+  /* Fade-in animation on scroll */
+  .fade-in {
+    @apply opacity-0 transition-opacity duration-700;
+  }
+
+  .fade-in.visible {
+    @apply opacity-100;
+  }
+
+  /* Section spacing */
+  .section-hero {
+    @apply py-20 md:py-32 lg:py-40;
+  }
+
+  .section-standard {
+    @apply py-16 md:py-28 lg:py-36;
+  }
+
+  /* Divider line */
+  .divider {
+    @apply h-px bg-gradient-to-r from-transparent via-border to-transparent;
+  }
+
+  /* Editorial spacing */
+  .space-editorial {
+    @apply space-y-8 md:space-y-12 lg:space-y-16;
+  }
+
+  /* Responsive container breakpoints */
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 3rem;
+      padding-right: 3rem;
+      max-width: 1400px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container {
+      padding-left: 4rem;
+      padding-right: 4rem;
+    }
+  }
+
+  /* Logo watermark background pattern */
+  .bg-logo-pattern {
+    position: relative;
+  }
+
+  .bg-logo-pattern::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image: url('/images/logo.png');
+    background-size: 120px 120px;
+    background-repeat: repeat;
+    opacity: 0.03;
+    pointer-events: none;
+  }
+
+  .bg-logo-pattern > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   Reduced Motion — disable transitions & animations
+   ────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    opacity: 1;
+    transition: none;
+  }
+
+  .product-card:hover,
+  .btn-primary:hover,
+  .btn-outline:hover {
+    transform: none;
+  }
+
+  .group:hover img {
+    transform: none !important;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
 }
